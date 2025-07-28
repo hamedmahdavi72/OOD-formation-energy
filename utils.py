@@ -203,6 +203,30 @@ def get_experiment_name(experiment_type, excluded_elements_list=None):
         raise ValueError("experiment type is not valid")
     
 
+def compute_mean_std_atomic_inter_energy(
+    data_loader: torch.utils.data.DataLoader,
+    data_interface="normal"
+    ):
+
+    avg_atom_inter_es_list = []
+
+    for batch in data_loader:
+        graph_sizes = batch.ptr[1:] - batch.ptr[:-1]
+
+        if data_interface == "normal":
+            targets = batch.y
+        elif data_interface == "mace":
+            targets = batch.energy
+        
+        avg_atom_inter_es_list.append(
+            targets / graph_sizes
+        ) 
+
+    avg_atom_inter_es = torch.cat(avg_atom_inter_es_list)  # [total_n_graphs]
+    mean = torch.mean(avg_atom_inter_es).item()
+    std = torch.std(avg_atom_inter_es).item()
+
+    return mean, std
 
 def load_tensorboard_logs(log_dir):
 

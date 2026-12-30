@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data, logs, checkpoints, results
+data/
+logs/
+home/
+results/
+lightning_logs/
+*.ckpt
+*.pickle
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
